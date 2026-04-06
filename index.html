@@ -4,121 +4,164 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Smart Dose</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Ctext x='2' y='68' font-size='78' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3'%3ES%3C/text%3E%3Ctext x='42' y='68' font-size='78' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3'%3ED%3C/text%3E%3Cellipse cx='51' cy='44' rx='10' ry='13' fill='white'/%3E%3C/svg%3E"/>
+
+<!-- ═══════════════════════════════════════════════
+     PWA: Theme & Apple Meta Tags
+═══════════════════════════════════════════════ -->
+<meta name="theme-color" content="#2e86c1"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Smart Dose"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="description" content="Peptide reconstitution and dosage calculator."/>
+
+<!-- ═══════════════════════════════════════════════
+     PWA: Manifest (inline Data URI)
+═══════════════════════════════════════════════ -->
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Smart+Dose%22%2C%22short_name%22%3A%22Smart+Dose%22%2C%22description%22%3A%22Peptide+reconstitution+and+dosage+calculator%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f0f6fc%22%2C%22theme_color%22%3A%22%232e86c1%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg+xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527+viewBox%3D%25270+0+110+90%2527%253E%253Cdefs%253E%253Cmask+id%3D%2527m%2527%253E%253Crect+width%3D%2527110%2527+height%3D%252790%2527+fill%3D%2527white%2527%2F%253E%253Cpath+d%3D%2527M55+18+C55+18+38+38+38+52+A17+17+0+0+0+72+52+C72+38+55+18+55+18+Z%2527+fill%3D%2527black%2527%2F%253E%253C%2Fmask%253E%253C%2Fdefs%253E%253Ctext+x%3D%25273%2527+y%3D%252776%2527+font-size%3D%252782%2527+font-family%3D%2527Georgia%2527+font-weight%3D%2527900%2527+fill%3D%2527%252364B5D9%2527+stroke%3D%2527%2523F4A96A%2527+stroke-width%3D%25273.5%2527+paint-order%3D%2527stroke%2527+mask%3D%2527url(%2523m)%2527%253ES%253C%2Ftext%253E%253Ctext+x%3D%252746%2527+y%3D%252776%2527+font-size%3D%252782%2527+font-family%3D%2527Georgia%2527+font-weight%3D%2527900%2527+fill%3D%2527%252364B5D9%2527+stroke%3D%2527%2523F4A96A%2527+stroke-width%3D%25273.5%2527+paint-order%3D%2527stroke%2527+mask%3D%2527url(%2523m)%2527%253ED%253C%2Ftext%253E%253Cpath+d%3D%2527M55+18+C55+18+38+38+38+52+A17+17+0+0+0+72+52+C72+38+55+18+55+18+Z%2527+fill%3D%2527white%2527+stroke%3D%2527%2523F4A96A%2527+stroke-width%3D%25273%2527%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any+maskable%22%7D%5D%7D"/>
+
+<!-- ═══════════════════════════════════════════════
+     Favicon
+═══════════════════════════════════════════════ -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='110' height='90' fill='white'/%3E%3Cpath d='M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Ctext x='3' y='76' font-size='82' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3.5' paint-order='stroke' mask='url(%23m)'%3ES%3C/text%3E%3Ctext x='46' y='76' font-size='82' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3.5' paint-order='stroke' mask='url(%23m)'%3ED%3C/text%3E%3Cpath d='M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z' fill='white' stroke='%23F4A96A' stroke-width='3'/%3E%3C/svg%3E"/>
+
+<!-- Apple Touch Icon (iOS home screen icon) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 90'%3E%3Crect width='110' height='90' rx='18' fill='%23f0f6fc'/%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='110' height='90' fill='white'/%3E%3Cpath d='M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Ctext x='3' y='76' font-size='82' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3.5' paint-order='stroke' mask='url(%23m)'%3ES%3C/text%3E%3Ctext x='46' y='76' font-size='82' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3.5' paint-order='stroke' mask='url(%23m)'%3ED%3C/text%3E%3Cpath d='M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z' fill='white' stroke='%23F4A96A' stroke-width='3'/%3E%3C/svg%3E"/>
+
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f6fc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 16px 40px}
   .card{background:#fff;border-radius:20px;box-shadow:0 4px 32px rgba(60,120,180,.10),0 1px 4px rgba(60,120,180,.07);max-width:500px;width:100%;padding:28px 28px 24px}
-  /* Header */
   .hdr{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid #e8f1f8}
-  .brand{font-size:1.45rem;font-weight:600;color:#2e86c1;letter-spacing:-.3px}
-  /* Section labels */
+  .brand{font-size:1.45rem;font-weight:600;color:#2e86c1;letter-spacing:-.3px;flex:1}
   .section-label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#90afc5;margin-bottom:8px;margin-top:20px}
-  /* Form controls */
   select,input[type=number],input[type=text]{width:100%;border:1.5px solid #d0e5f5;border-radius:10px;padding:10px 13px;font-size:.95rem;color:#1a3a52;background:#f8fbff;outline:none;transition:border .18s,box-shadow .18s;-moz-appearance:textfield;appearance:auto}
   select:focus,input:focus{border-color:#2e86c1;box-shadow:0 0 0 3px rgba(46,134,193,.13)}
   input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
   .row{display:flex;gap:8px;align-items:center}
   .row select,.row input{flex:1}
-  .unit-sel{flex:0 0 90px!important;width:90px!important}
-  /* Toggle pills */
   .pill-group{display:flex;border:1.5px solid #d0e5f5;border-radius:10px;overflow:hidden;flex:0 0 auto}
   .pill{padding:9px 14px;font-size:.88rem;font-weight:600;cursor:pointer;border:none;background:#f8fbff;color:#90afc5;transition:background .15s,color .15s}
   .pill.active{background:#2e86c1;color:#fff}
-  /* Custom syringe fields */
   .custom-fields{display:flex;gap:8px;margin-top:8px}
   .custom-fields>div{flex:1}
   .custom-fields label{font-size:.75rem;color:#90afc5;margin-bottom:3px;display:block}
-  /* Result box */
   .result-box{margin-top:22px;background:linear-gradient(135deg,#eaf4fc,#f0f8ff);border:1.5px solid #b8ddf5;border-radius:14px;padding:20px 22px;text-align:center}
   .result-primary{font-size:2rem;font-weight:800;color:#1a6fa0;letter-spacing:-.5px;line-height:1.1}
   .result-secondary{font-size:1rem;color:#4a90b8;margin-top:4px;font-weight:500}
   .result-empty{color:#b0c8dc;font-size:.95rem;padding:8px 0}
-  /* Warning */
   .warning{margin-top:12px;background:#fff5f5;border:1.5px solid #f5a0a0;border-radius:10px;padding:11px 14px;color:#c0392b;font-weight:600;font-size:.9rem;text-align:center}
-  /* Buttons */
   .btn-reset{width:100%;margin-top:20px;padding:12px;border:none;border-radius:11px;background:#eaf4fc;color:#2e86c1;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .18s}
   .btn-reset:hover{background:#d0e8f7}
-  /* Footer */
   footer{max-width:500px;width:100%;text-align:center;margin-top:16px;font-size:.73rem;color:#a0b8cc;line-height:1.5}
+
+  /* ── Install Banner ── */
+  #install-banner{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;border:1.5px solid #b8ddf5;border-radius:14px;box-shadow:0 6px 28px rgba(46,134,193,.18);padding:13px 18px;max-width:340px;width:calc(100% - 32px);z-index:999;align-items:center;gap:12px}
+  #install-banner.show{display:flex}
+  #install-banner .ib-logo{flex:0 0 32px}
+  #install-banner .ib-text{flex:1;font-size:.82rem;color:#1a3a52;line-height:1.4}
+  #install-banner .ib-text strong{color:#2e86c1}
+  #install-banner .ib-actions{display:flex;flex-direction:column;gap:6px}
+  .btn-install{background:#2e86c1;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .btn-install:hover{background:#1a6fa0}
+  .btn-dismiss{background:none;border:none;color:#90afc5;font-size:.75rem;cursor:pointer;text-align:center}
+  .btn-dismiss:hover{color:#2e86c1}
+
+  /* iOS tip sheet */
+  #ios-tip{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 32px rgba(46,134,193,.15);padding:24px 24px 36px;z-index:1000;max-width:500px;margin:0 auto}
+  #ios-tip.show{display:block}
+  #ios-tip h3{font-size:1rem;font-weight:700;color:#1a3a52;margin-bottom:12px}
+  #ios-tip ol{padding-left:20px;color:#4a6a82;font-size:.88rem;line-height:1.9}
+  #ios-tip ol li span{font-weight:600;color:#2e86c1}
+  .btn-tip-close{margin-top:16px;width:100%;padding:11px;background:#eaf4fc;color:#2e86c1;border:none;border-radius:11px;font-weight:700;font-size:.95rem;cursor:pointer}
+  #ios-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:999}
+  #ios-overlay.show{display:block}
 </style>
 </head>
 <body>
-<div class="card" x-data="smartDose()">
 
-  <!-- Header -->
+<!-- ═══ Install Banner (Android/Desktop) ═══ -->
+<div id="install-banner" role="dialog" aria-label="Install Smart Dose">
+  <div class="ib-logo">
+    <svg width="32" height="32" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+      <defs><mask id="bm"><rect width="110" height="90" fill="white"/><path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="black"/></mask></defs>
+      <text x="3" y="76" font-size="82" font-family="Georgia,serif" font-weight="900" fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#bm)">S</text>
+      <text x="46" y="76" font-size="82" font-family="Georgia,serif" font-weight="900" fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#bm)">D</text>
+      <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="white" stroke="#F4A96A" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="ib-text"><strong>Install Smart Dose</strong><br>Add to your home screen for offline access.</div>
+  <div class="ib-actions">
+    <button class="btn-install" id="btn-install-now">Install</button>
+    <button class="btn-dismiss" id="btn-dismiss">Not now</button>
+  </div>
+</div>
+
+<!-- ═══ iOS Tip Sheet ═══ -->
+<div id="ios-overlay"></div>
+<div id="ios-tip" role="dialog" aria-label="Add to Home Screen instructions">
+  <h3>📲 Add Smart Dose to Home Screen</h3>
+  <ol>
+    <li>Tap the <span>Share</span> button (□↑) in Safari's toolbar</li>
+    <li>Scroll down and tap <span>"Add to Home Screen"</span></li>
+    <li>Tap <span>"Add"</span> in the top-right corner</li>
+  </ol>
+  <button class="btn-tip-close" id="btn-tip-close">Got it!</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     App Card
+═══════════════════════════════════════════════ -->
+<div class="card" x-data="smartDose()">
   <div class="hdr">
-    <!-- SVG Logo -->
     <svg width="44" height="44" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg" aria-label="Smart Dose Logo">
-      <defs>
-        <mask id="dropMask">
-          <rect width="110" height="90" fill="white"/>
-          <!-- droplet cutout -->
-          <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="black"/>
-        </mask>
-      </defs>
-      <!-- S -->
-      <text x="3" y="76" font-size="82" font-family="Georgia,serif" font-weight="900"
-            fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">S</text>
-      <!-- D -->
-      <text x="46" y="76" font-size="82" font-family="Georgia,serif" font-weight="900"
-            fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">D</text>
-      <!-- droplet outline -->
-      <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z"
-            fill="white" stroke="#F4A96A" stroke-width="3" stroke-linejoin="round"/>
+      <defs><mask id="dropMask"><rect width="110" height="90" fill="white"/><path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="black"/></mask></defs>
+      <text x="3" y="76" font-size="82" font-family="Georgia,serif" font-weight="900" fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">S</text>
+      <text x="46" y="76" font-size="82" font-family="Georgia,serif" font-weight="900" fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">D</text>
+      <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="white" stroke="#F4A96A" stroke-width="3" stroke-linejoin="round"/>
     </svg>
     <span class="brand">Smart Dose</span>
+    <!-- iOS install trigger (shows only on iOS) -->
+    <button id="btn-ios-install" style="display:none;background:none;border:1.5px solid #d0e5f5;border-radius:8px;padding:6px 10px;color:#2e86c1;font-size:.75rem;font-weight:600;cursor:pointer">+ Install</button>
   </div>
 
-  <!-- 1. Syringe Size -->
   <div class="section-label">Syringe Size</div>
-  <select x-model="syringeSize" @change="syringeChanged">
+  <select x-model="syringeSize">
     <option value="0.3">0.3 ml</option>
     <option value="0.5">0.5 ml</option>
     <option value="1.0">1.0 ml</option>
     <option value="custom">Custom</option>
   </select>
   <div class="custom-fields" x-show="syringeSize === 'custom'" x-cloak>
-    <div>
-      <label>Total ml</label>
-      <input type="number" min="0.1" step="0.1" placeholder="e.g. 2.0" x-model.number="customMl"/>
-    </div>
-    <div>
-      <label>Units per ml</label>
-      <input type="number" min="1" step="1" placeholder="100" x-model.number="customUnitsPerMl"/>
-    </div>
+    <div><label>Total ml</label><input type="number" min="0.1" step="0.1" placeholder="e.g. 2.0" x-model.number="customMl"/></div>
+    <div><label>Units per ml</label><input type="number" min="1" step="1" placeholder="100" x-model.number="customUnitsPerMl"/></div>
   </div>
 
-  <!-- 2. Peptide Quantity -->
   <div class="section-label">Peptide Quantity in Vial</div>
   <div class="row">
     <input type="number" min="0" step="any" placeholder="e.g. 5" x-model.number="peptideQty"/>
     <div class="pill-group">
-      <button class="pill" :class="{active: peptideUnit==='mg'}" @click="peptideUnit='mg'">mg</button>
-      <button class="pill" :class="{active: peptideUnit==='mcg'}" @click="peptideUnit='mcg'">mcg</button>
+      <button class="pill" :class="{active:peptideUnit==='mg'}" @click="peptideUnit='mg'">mg</button>
+      <button class="pill" :class="{active:peptideUnit==='mcg'}" @click="peptideUnit='mcg'">mcg</button>
     </div>
   </div>
 
-  <!-- 3. Bacteriostatic Water -->
   <div class="section-label">Bacteriostatic Water Added</div>
   <div class="row">
     <input type="number" min="0" step="any" placeholder="e.g. 2" x-model.number="bwMl"/>
     <span style="color:#90afc5;font-weight:600;font-size:.9rem;flex:0 0 auto">ml</span>
   </div>
 
-  <!-- 4. Desired Dose -->
   <div class="section-label">Desired Dose</div>
   <div class="row">
     <input type="number" min="0" step="any" placeholder="e.g. 0.25" x-model.number="desiredDose"/>
     <div class="pill-group">
-      <button class="pill" :class="{active: doseUnit==='mg'}"  @click="doseUnit='mg'">mg</button>
-      <button class="pill" :class="{active: doseUnit==='mcg'}" @click="doseUnit='mcg'">mcg</button>
-      <button class="pill" :class="{active: doseUnit==='units'}" @click="doseUnit='units'">Units</button>
+      <button class="pill" :class="{active:doseUnit==='mg'}"    @click="doseUnit='mg'">mg</button>
+      <button class="pill" :class="{active:doseUnit==='mcg'}"   @click="doseUnit='mcg'">mcg</button>
+      <button class="pill" :class="{active:doseUnit==='units'}" @click="doseUnit='units'">Units</button>
     </div>
   </div>
 
-  <!-- Result -->
   <div class="result-box">
     <template x-if="result !== null">
       <div>
@@ -131,87 +174,163 @@
     </template>
   </div>
 
-  <!-- Warning -->
-  <div class="warning" x-show="showWarning" x-cloak>
-    ⚠️ Dose exceeds syringe capacity
-  </div>
+  <div class="warning" x-show="showWarning" x-cloak>⚠️ Dose exceeds syringe capacity</div>
 
-  <!-- Reset -->
   <button class="btn-reset" @click="reset">↺ Reset</button>
-
 </div>
 
 <footer>For informational purposes only. Always verify calculations with a healthcare professional.</footer>
 
+<!-- ═══════════════════════════════════════════════
+     Alpine.js (app logic)
+═══════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
 <script>
 function smartDose() {
   return {
-    syringeSize: '1.0',
-    customMl: null,
-    customUnitsPerMl: 100,
-    peptideQty: null,
-    peptideUnit: 'mg',
-    bwMl: null,
-    desiredDose: null,
-    doseUnit: 'mcg',
-
-    get syringeMl() {
-      if (this.syringeSize === 'custom') return this.customMl || 0;
-      return parseFloat(this.syringeSize);
+    syringeSize:'1.0', customMl:null, customUnitsPerMl:100,
+    peptideQty:null, peptideUnit:'mg',
+    bwMl:null, desiredDose:null, doseUnit:'mcg',
+    get syringeMl(){return this.syringeSize==='custom'?this.customMl||0:parseFloat(this.syringeSize)},
+    get unitsPerMl(){return this.syringeSize==='custom'?this.customUnitsPerMl||100:100},
+    get result(){
+      const qty=this.peptideQty,bw=this.bwMl,dose=this.desiredDose;
+      if(!qty||!bw||!dose||qty<=0||bw<=0||dose<=0)return null;
+      const totalMg=this.peptideUnit==='mcg'?qty/1000:qty;
+      let volMl,units;
+      if(this.doseUnit==='units'){units=Math.round(dose*10)/10;volMl=units/this.unitsPerMl;}
+      else{const doseMg=this.doseUnit==='mcg'?dose/1000:dose;volMl=(doseMg/totalMg)*bw;units=Math.round(volMl*this.unitsPerMl*10)/10;}
+      return{ml:Math.round(volMl*1000)/1000,units};
     },
-    get unitsPerMl() {
-      if (this.syringeSize === 'custom') return this.customUnitsPerMl || 100;
-      return 100;
-    },
-
-    get result() {
-      const qty    = this.peptideQty;
-      const bw     = this.bwMl;
-      const dose   = this.desiredDose;
-      if (!qty || !bw || !dose || qty <= 0 || bw <= 0 || dose <= 0) return null;
-
-      // Convert everything to mg
-      const totalMg  = this.peptideUnit === 'mcg' ? qty / 1000 : qty;
-      let   doseMg;
-      if      (this.doseUnit === 'mcg')   doseMg = dose / 1000;
-      else if (this.doseUnit === 'units')  doseMg = (dose / this.unitsPerMl) / bw * totalMg; // reverse-calc
-      else                                 doseMg = dose;
-
-      // If doseUnit is 'units', treat dose directly as units to draw
-      let volMl, units;
-      if (this.doseUnit === 'units') {
-        units = Math.round(dose * 10) / 10;
-        volMl = units / this.unitsPerMl;
-      } else {
-        volMl = (doseMg / totalMg) * bw;
-        units = Math.round(volMl * this.unitsPerMl * 10) / 10;
-      }
-
-      return {
-        ml:    Math.round(volMl * 1000) / 1000,
-        units: Math.round(units * 10) / 10
-      };
-    },
-
-    get showWarning() {
-      if (!this.result) return false;
-      return this.result.ml > this.syringeMl;
-    },
-
-    syringeChanged() {},
-
-    reset() {
-      this.syringeSize    = '1.0';
-      this.customMl       = null;
-      this.customUnitsPerMl = 100;
-      this.peptideQty     = null;
-      this.peptideUnit    = 'mg';
-      this.bwMl           = null;
-      this.desiredDose    = null;
-      this.doseUnit       = 'mcg';
-    }
+    get showWarning(){return this.result&&this.result.ml>this.syringeMl},
+    reset(){this.syringeSize='1.0';this.customMl=null;this.customUnitsPerMl=100;this.peptideQty=null;this.peptideUnit='mg';this.bwMl=null;this.desiredDose=null;this.doseUnit='mcg';}
   }
 }
 </script>
+
+<!-- ═══════════════════════════════════════════════
+     PWA: Service Worker (inline, registered via Blob)
+═══════════════════════════════════════════════ -->
+<script>
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+
+  const SW_VERSION = 'smart-dose-v1';
+  const swCode = `
+const CACHE = '${SW_VERSION}';
+const ASSETS = [self.location.href];
+
+// Cache-First with network fallback
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if(e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      const net = fetch(e.request).then(res => {
+        if(res && res.status === 200){
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => cached);
+      return cached || net;
+    })
+  );
+});
+`;
+
+  const blob = new Blob([swCode], {type:'text/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+
+  navigator.serviceWorker.register(swUrl, {scope: './'})
+    .then(reg => console.log('[SW] Registered, scope:', reg.scope))
+    .catch(err => console.warn('[SW] Registration failed:', err));
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════
+     PWA: Install Prompt Logic
+═══════════════════════════════════════════════ -->
+<script>
+(function(){
+  const banner   = document.getElementById('install-banner');
+  const btnNow   = document.getElementById('btn-install-now');
+  const btnDim   = document.getElementById('btn-dismiss');
+  const iosTip   = document.getElementById('ios-tip');
+  const iosOvl   = document.getElementById('ios-overlay');
+  const btnClose = document.getElementById('btn-tip-close');
+  const btnIos   = document.getElementById('btn-ios-install');
+
+  // Don't show if already installed (standalone mode)
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+                    || window.navigator.standalone === true;
+  if(isStandalone) return;
+
+  // Detect iOS Safari
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+  if(isIOS && isSafari){
+    // Show the "+ Install" button in the header for iOS
+    btnIos.style.display = 'block';
+    btnIos.addEventListener('click', () => {
+      iosTip.classList.add('show');
+      iosOvl.classList.add('show');
+    });
+    btnClose.addEventListener('click', () => {
+      iosTip.classList.remove('show');
+      iosOvl.classList.remove('show');
+    });
+    iosOvl.addEventListener('click', () => {
+      iosTip.classList.remove('show');
+      iosOvl.classList.remove('show');
+    });
+    return;
+  }
+
+  // Android / Desktop: use beforeinstallprompt
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Small delay so it doesn't feel intrusive on load
+    setTimeout(() => banner.classList.add('show'), 2500);
+  });
+
+  btnNow.addEventListener('click', async () => {
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const {outcome} = await deferredPrompt.userChoice;
+    console.log('[PWA] Install outcome:', outcome);
+    deferredPrompt = null;
+    banner.classList.remove('show');
+  });
+
+  btnDim.addEventListener('click', () => {
+    banner.classList.remove('show');
+    deferredPrompt = null;
+  });
+
+  // Hide banner if app gets installed mid-session
+  window.addEventListener('appinstalled', () => {
+    banner.classList.remove('show');
+    console.log('[PWA] App installed!');
+  });
+})();
+</script>
+
 </body>
 </html>
