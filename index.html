@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Smart Dose</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Ctext x='2' y='68' font-size='78' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3'%3ES%3C/text%3E%3Ctext x='42' y='68' font-size='78' font-family='Georgia,serif' font-weight='900' fill='%2364B5D9' stroke='%23F4A96A' stroke-width='3'%3ED%3C/text%3E%3Cellipse cx='51' cy='44' rx='10' ry='13' fill='white'/%3E%3C/svg%3E"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f6fc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 16px 40px}
+  .card{background:#fff;border-radius:20px;box-shadow:0 4px 32px rgba(60,120,180,.10),0 1px 4px rgba(60,120,180,.07);max-width:500px;width:100%;padding:28px 28px 24px}
+  /* Header */
+  .hdr{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid #e8f1f8}
+  .brand{font-size:1.45rem;font-weight:600;color:#2e86c1;letter-spacing:-.3px}
+  /* Section labels */
+  .section-label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#90afc5;margin-bottom:8px;margin-top:20px}
+  /* Form controls */
+  select,input[type=number],input[type=text]{width:100%;border:1.5px solid #d0e5f5;border-radius:10px;padding:10px 13px;font-size:.95rem;color:#1a3a52;background:#f8fbff;outline:none;transition:border .18s,box-shadow .18s;-moz-appearance:textfield;appearance:auto}
+  select:focus,input:focus{border-color:#2e86c1;box-shadow:0 0 0 3px rgba(46,134,193,.13)}
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+  .row{display:flex;gap:8px;align-items:center}
+  .row select,.row input{flex:1}
+  .unit-sel{flex:0 0 90px!important;width:90px!important}
+  /* Toggle pills */
+  .pill-group{display:flex;border:1.5px solid #d0e5f5;border-radius:10px;overflow:hidden;flex:0 0 auto}
+  .pill{padding:9px 14px;font-size:.88rem;font-weight:600;cursor:pointer;border:none;background:#f8fbff;color:#90afc5;transition:background .15s,color .15s}
+  .pill.active{background:#2e86c1;color:#fff}
+  /* Custom syringe fields */
+  .custom-fields{display:flex;gap:8px;margin-top:8px}
+  .custom-fields>div{flex:1}
+  .custom-fields label{font-size:.75rem;color:#90afc5;margin-bottom:3px;display:block}
+  /* Result box */
+  .result-box{margin-top:22px;background:linear-gradient(135deg,#eaf4fc,#f0f8ff);border:1.5px solid #b8ddf5;border-radius:14px;padding:20px 22px;text-align:center}
+  .result-primary{font-size:2rem;font-weight:800;color:#1a6fa0;letter-spacing:-.5px;line-height:1.1}
+  .result-secondary{font-size:1rem;color:#4a90b8;margin-top:4px;font-weight:500}
+  .result-empty{color:#b0c8dc;font-size:.95rem;padding:8px 0}
+  /* Warning */
+  .warning{margin-top:12px;background:#fff5f5;border:1.5px solid #f5a0a0;border-radius:10px;padding:11px 14px;color:#c0392b;font-weight:600;font-size:.9rem;text-align:center}
+  /* Buttons */
+  .btn-reset{width:100%;margin-top:20px;padding:12px;border:none;border-radius:11px;background:#eaf4fc;color:#2e86c1;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .18s}
+  .btn-reset:hover{background:#d0e8f7}
+  /* Footer */
+  footer{max-width:500px;width:100%;text-align:center;margin-top:16px;font-size:.73rem;color:#a0b8cc;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card" x-data="smartDose()">
+
+  <!-- Header -->
+  <div class="hdr">
+    <!-- SVG Logo -->
+    <svg width="44" height="44" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg" aria-label="Smart Dose Logo">
+      <defs>
+        <mask id="dropMask">
+          <rect width="110" height="90" fill="white"/>
+          <!-- droplet cutout -->
+          <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z" fill="black"/>
+        </mask>
+      </defs>
+      <!-- S -->
+      <text x="3" y="76" font-size="82" font-family="Georgia,serif" font-weight="900"
+            fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">S</text>
+      <!-- D -->
+      <text x="46" y="76" font-size="82" font-family="Georgia,serif" font-weight="900"
+            fill="#64B5D9" stroke="#F4A96A" stroke-width="3.5" paint-order="stroke" mask="url(#dropMask)">D</text>
+      <!-- droplet outline -->
+      <path d="M55 18 C55 18 38 38 38 52 A17 17 0 0 0 72 52 C72 38 55 18 55 18 Z"
+            fill="white" stroke="#F4A96A" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand">Smart Dose</span>
+  </div>
+
+  <!-- 1. Syringe Size -->
+  <div class="section-label">Syringe Size</div>
+  <select x-model="syringeSize" @change="syringeChanged">
+    <option value="0.3">0.3 ml</option>
+    <option value="0.5">0.5 ml</option>
+    <option value="1.0">1.0 ml</option>
+    <option value="custom">Custom</option>
+  </select>
+  <div class="custom-fields" x-show="syringeSize === 'custom'" x-cloak>
+    <div>
+      <label>Total ml</label>
+      <input type="number" min="0.1" step="0.1" placeholder="e.g. 2.0" x-model.number="customMl"/>
+    </div>
+    <div>
+      <label>Units per ml</label>
+      <input type="number" min="1" step="1" placeholder="100" x-model.number="customUnitsPerMl"/>
+    </div>
+  </div>
+
+  <!-- 2. Peptide Quantity -->
+  <div class="section-label">Peptide Quantity in Vial</div>
+  <div class="row">
+    <input type="number" min="0" step="any" placeholder="e.g. 5" x-model.number="peptideQty"/>
+    <div class="pill-group">
+      <button class="pill" :class="{active: peptideUnit==='mg'}" @click="peptideUnit='mg'">mg</button>
+      <button class="pill" :class="{active: peptideUnit==='mcg'}" @click="peptideUnit='mcg'">mcg</button>
+    </div>
+  </div>
+
+  <!-- 3. Bacteriostatic Water -->
+  <div class="section-label">Bacteriostatic Water Added</div>
+  <div class="row">
+    <input type="number" min="0" step="any" placeholder="e.g. 2" x-model.number="bwMl"/>
+    <span style="color:#90afc5;font-weight:600;font-size:.9rem;flex:0 0 auto">ml</span>
+  </div>
+
+  <!-- 4. Desired Dose -->
+  <div class="section-label">Desired Dose</div>
+  <div class="row">
+    <input type="number" min="0" step="any" placeholder="e.g. 0.25" x-model.number="desiredDose"/>
+    <div class="pill-group">
+      <button class="pill" :class="{active: doseUnit==='mg'}"  @click="doseUnit='mg'">mg</button>
+      <button class="pill" :class="{active: doseUnit==='mcg'}" @click="doseUnit='mcg'">mcg</button>
+      <button class="pill" :class="{active: doseUnit==='units'}" @click="doseUnit='units'">Units</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-box">
+    <template x-if="result !== null">
+      <div>
+        <div class="result-primary" x-text="'Draw to: ' + result.units + ' Units'"></div>
+        <div class="result-secondary" x-text="'Volume: ' + result.ml + ' ml (cc)'"></div>
+      </div>
+    </template>
+    <template x-if="result === null">
+      <div class="result-empty">Fill in all fields to see your dose ↑</div>
+    </template>
+  </div>
+
+  <!-- Warning -->
+  <div class="warning" x-show="showWarning" x-cloak>
+    ⚠️ Dose exceeds syringe capacity
+  </div>
+
+  <!-- Reset -->
+  <button class="btn-reset" @click="reset">↺ Reset</button>
+
+</div>
+
+<footer>For informational purposes only. Always verify calculations with a healthcare professional.</footer>
+
+<script>
+function smartDose() {
+  return {
+    syringeSize: '1.0',
+    customMl: null,
+    customUnitsPerMl: 100,
+    peptideQty: null,
+    peptideUnit: 'mg',
+    bwMl: null,
+    desiredDose: null,
+    doseUnit: 'mcg',
+
+    get syringeMl() {
+      if (this.syringeSize === 'custom') return this.customMl || 0;
+      return parseFloat(this.syringeSize);
+    },
+    get unitsPerMl() {
+      if (this.syringeSize === 'custom') return this.customUnitsPerMl || 100;
+      return 100;
+    },
+
+    get result() {
+      const qty    = this.peptideQty;
+      const bw     = this.bwMl;
+      const dose   = this.desiredDose;
+      if (!qty || !bw || !dose || qty <= 0 || bw <= 0 || dose <= 0) return null;
+
+      // Convert everything to mg
+      const totalMg  = this.peptideUnit === 'mcg' ? qty / 1000 : qty;
+      let   doseMg;
+      if      (this.doseUnit === 'mcg')   doseMg = dose / 1000;
+      else if (this.doseUnit === 'units')  doseMg = (dose / this.unitsPerMl) / bw * totalMg; // reverse-calc
+      else                                 doseMg = dose;
+
+      // If doseUnit is 'units', treat dose directly as units to draw
+      let volMl, units;
+      if (this.doseUnit === 'units') {
+        units = Math.round(dose * 10) / 10;
+        volMl = units / this.unitsPerMl;
+      } else {
+        volMl = (doseMg / totalMg) * bw;
+        units = Math.round(volMl * this.unitsPerMl * 10) / 10;
+      }
+
+      return {
+        ml:    Math.round(volMl * 1000) / 1000,
+        units: Math.round(units * 10) / 10
+      };
+    },
+
+    get showWarning() {
+      if (!this.result) return false;
+      return this.result.ml > this.syringeMl;
+    },
+
+    syringeChanged() {},
+
+    reset() {
+      this.syringeSize    = '1.0';
+      this.customMl       = null;
+      this.customUnitsPerMl = 100;
+      this.peptideQty     = null;
+      this.peptideUnit    = 'mg';
+      this.bwMl           = null;
+      this.desiredDose    = null;
+      this.doseUnit       = 'mcg';
+    }
+  }
+}
+</script>
+</body>
+</html>
